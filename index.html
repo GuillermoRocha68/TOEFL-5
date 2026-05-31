@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class: TOEFL Preparation Course</title>
+    <!-- Tailwind CSS for futuristic and modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        darkbg: '#0B1120',
+                        panelbg: '#1E293B',
+                        cyanGlow: '#22D3EE',
+                        correctGreen: '#10B981',
+                        incorrectRed: '#EF4444'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B1120;
+            color: #F8FAFC;
+            background-image: radial-gradient(circle at 50% 0%, #1e293b 0%, transparent 70%);
+            background-attachment: fixed;
+        }
+
+        /* Glassmorphism panels */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Ensure the date calendar icon is white */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+
+        /* Custom Audio Player styling override */
+        audio {
+            filter: invert(0.9) hue-rotate(180deg);
+            border-radius: 8px;
+            width: 100%;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .activity-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .activity-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #334155;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        /* Custom Checkmark/Cross */
+        .feedback-icon {
+            display: inline-block;
+            margin-left: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-gray-700 py-4 px-6 mb-8">
+        <div class="max-w-5xl mx-auto">
+            <h1 class="text-2xl md:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-500 mb-4 text-center md:text-left">
+                Mr. Rocha’s English Class: TOEFL Preparation Course
+            </h1>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex flex-col md:flex-row gap-4 w-full md:w-auto">
+                    <input type="text" id="studentName" placeholder="Enter your full name" class="w-full md:w-64 bg-slate-800 border border-slate-600 rounded px-4 py-2 text-white focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors">
+                    <input type="date" id="studentDate" class="w-full md:w-48 bg-slate-800 border border-slate-600 rounded px-4 py-2 text-white focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors">
+                </div>
+                <div class="w-full md:w-1/3 mt-2 md:mt-0">
+                    <div class="flex justify-between text-xs text-cyan-300 mb-1">
+                        <span>Progress</span>
+                        <span id="progressText">Activity 1 of 6</span>
+                    </div>
+                    <div class="w-full bg-slate-700 rounded-full h-2.5">
+                        <div id="progressBar" class="bg-gradient-to-r from-cyan-400 to-blue-500 h-2.5 rounded-full transition-all duration-500" style="width: 16.66%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-5xl mx-auto w-full px-4 sm:px-6 mb-12">
+        
+        <!-- Activity 1: Reading -->
+        <section id="act-1" class="activity-section active glass-panel rounded-xl p-6 md:p-10">
+            <h2 class="text-3xl font-bold mb-6 text-cyan-Glow border-b border-slate-700 pb-4">Activity 1: Dialogs with Sound Confusion</h2>
+            
+            <img src="image1.png" onerror="this.onerror=null; this.src='image1.jpg';" alt="Sound Confusion Dialogs" class="mx-auto rounded-lg shadow-lg shadow-cyan-500/20 mb-8 w-full max-w-3xl object-cover border border-slate-600">
+
+            <div class="space-y-6 text-lg leading-relaxed text-slate-300">
+                <p>Some of the items in Part A involve a confusion between words that have similar sounds. Here's how they work: one of the speakers uses a word or phrase that sounds like a word or phrase in one or more of the answer choices. If you don't hear the word clearly, you might incorrectly choose an option with a sound-alike word or phrase.</p>
+                
+                <div class="bg-slate-800 p-6 rounded-lg border-l-4 border-cyan-500">
+                    <h3 class="text-xl font-semibold text-white mb-4">Sample Item</h3>
+                    <p class="mb-2 text-slate-400">You will hear:</p>
+                    <ul class="list-none pl-4 space-y-2 mb-4">
+                        <li><strong class="text-cyan-400">M1:</strong> I've never had this type of fruit before. I don't even know what to do with it.</li>
+                        <li><strong class="text-cyan-400">F1:</strong> You just have to peel it and eat it.</li>
+                        <li><strong class="text-cyan-400">M2:</strong> What does the woman mean?</li>
+                    </ul>
+                    <p class="mb-2 text-slate-400">You will read:</p>
+                    <ul class="list-none pl-4 space-y-2">
+                        <li>(A) She doesn't feel like eating fruit.</li>
+                        <li>(B) The man should take the pill before eating.</li>
+                        <li><strong class="text-white">(C) The fruit shouldn't be eaten until it's been peeled.</strong></li>
+                        <li>(D) She isn't familiar with this type of fruit either.</li>
+                    </ul>
+                </div>
+
+                <p>The word <em>feel</em> in choice (A) sounds like the word <em>peel</em> in the dialog. In a different way, the word <em>pill</em> in choice (B) also sounds like the word <em>peel</em>. Notice that choice (C)—the correct answer—and choice (D) do not contain sound-alike words.</p>
+
+                <p>Many sound-alike expressions in Part A are <strong>minimal pairs</strong>. Minimal pairs are two words that are pronounced alike except for one vowel sound (<em>peel</em> and <em>pill</em>, <em>lack</em> and <em>lake</em>, <em>point</em> and <em>paint</em>) or one consonant sound (<em>peel</em> and <em>feel</em>, <em>vine</em> and <em>wine</em>, <em>mop</em> and <em>mob</em>).</p>
+                
+                <p>Another sound problem involves two words that sound like one word, such as <em>mark it</em> and <em>market</em>, <em>sent her</em> and <em>center</em>, <em>in tents</em> and <em>intense</em>.</p>
+                
+                <p>A third type of sound problem involves one word that sounds like part of a longer word, such as <em>nation</em> and <em>imagination</em>, <em>mind</em> and <em>remind</em>, <em>give</em> and <em>forgive</em>.</p>
+
+                <div class="bg-indigo-900/50 p-6 rounded-lg border border-indigo-500">
+                    <strong class="text-indigo-400 text-xl block mb-2">Hint:</strong>
+                    If an answer choice contains a word that sounds like a word in the spoken sentence, that choice is probably wrong. For example, if you hear the word <em>spell</em> and you read the word <em>spill</em> in an answer choice, you can eliminate that choice.
+                </div>
+
+                <p>When you're taking Part A during an actual exam, you can use the <strong>context</strong> of the dialogs to help you solve problems with sound confusion. If you hear and understand all of the dialog, you won't have much trouble eliminating choices involving sound-alike words. However, if you only understand part of a dialog or if you "mis-hear" one or two words, you may easily choose an incorrect answer.</p>
+            </div>
+        </section>
+
+        <!-- Activity 2 -->
+        <section id="act-2" class="activity-section glass-panel rounded-xl p-6 md:p-10">
+            <h2 class="text-3xl font-bold mb-4 text-cyan-400 border-b border-slate-700 pb-4">Activity 2 (Exercise 2.1)</h2>
+            <audio src="audio1.mp3" controls class="mb-8 w-full"></audio>
+            <div id="quiz-container-2" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+            <div class="mt-8 flex justify-center">
+                <button onclick="checkAnswers(2)" id="check-btn-2" class="btn-primary text-white font-bold py-3 px-8 rounded-full shadow-lg">Check Answers</button>
+            </div>
+        </section>
+
+        <!-- Activity 3 -->
+        <section id="act-3" class="activity-section glass-panel rounded-xl p-6 md:p-10">
+            <h2 class="text-3xl font-bold mb-4 text-cyan-400 border-b border-slate-700 pb-4">Activity 3 (Exercise 2.2)</h2>
+            <audio src="audio2.mp3" controls class="mb-8 w-full"></audio>
+            <div id="quiz-container-3" class="space-y-6"></div>
+            <div class="mt-8 flex justify-center">
+                <button onclick="checkAnswers(3)" id="check-btn-3" class="btn-primary text-white font-bold py-3 px-8 rounded-full shadow-lg">Check Answers</button>
+            </div>
+        </section>
+
+        <!-- Activity 4 -->
+        <section id="act-4" class="activity-section glass-panel rounded-xl p-6 md:p-10">
+            <h2 class="text-3xl font-bold mb-4 text-cyan-400 border-b border-slate-700 pb-4">Activity 4 (Exercise 4.3)</h2>
+            <audio src="audio3.mp3" controls class="mb-8 w-full"></audio>
+            <div id="quiz-container-4" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+            <div class="mt-8 flex justify-center">
+                <button onclick="checkAnswers(4)" id="check-btn-4" class="btn-primary text-white font-bold py-3 px-8 rounded-full shadow-lg">Check Answers</button>
+            </div>
+        </section>
+
+        <!-- Activity 5 -->
+        <section id="act-5" class="activity-section glass-panel rounded-xl p-6 md:p-10">
+            <h2 class="text-3xl font-bold mb-4 text-cyan-400 border-b border-slate-700 pb-4">Activity 5 (Exercise 5)</h2>
+            <audio src="audio5.mp3" controls class="mb-8 w-full"></audio>
+            <div id="quiz-container-5" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+            <div class="mt-8 flex justify-center">
+                <button onclick="checkAnswers(5)" id="check-btn-5" class="btn-primary text-white font-bold py-3 px-8 rounded-full shadow-lg">Check Answers</button>
+            </div>
+        </section>
+
+        <!-- Activity 6 -->
+        <section id="act-6" class="activity-section glass-panel rounded-xl p-6 md:p-10">
+            <h2 class="text-3xl font-bold mb-4 text-cyan-400 border-b border-slate-700 pb-4">Activity 6 (Exercise 6.2)</h2>
+            <audio src="audio6.mp3" controls class="mb-8 w-full"></audio>
+            <div id="quiz-container-6" class="space-y-6"></div>
+            <div class="mt-8 flex justify-center space-x-4">
+                <button onclick="checkAnswers(6)" id="check-btn-6" class="btn-primary text-white font-bold py-3 px-8 rounded-full shadow-lg">Check Answers</button>
+                <button onclick="submitCourse()" id="submit-btn" class="bg-gradient-to-r from-green-400 to-emerald-600 hover:from-green-500 hover:to-emerald-700 text-white font-bold py-3 px-8 rounded-full shadow-[0_0_15px_rgba(16,185,129,0.5)] transition-all transform hover:-translate-y-1 hidden">Submit Final Results</button>
+            </div>
+        </section>
+
+        <!-- Activity 7: Results -->
+        <section id="act-7" class="activity-section glass-panel rounded-xl p-6 md:p-10">
+            <div class="text-center mb-10">
+                <h2 class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 mb-4">Course Completed!</h2>
+                <p class="text-xl text-slate-300" id="final-student-info"></p>
+                <div class="mt-6 inline-block bg-slate-800 rounded-2xl p-6 border border-cyan-500/30 shadow-[0_0_30px_rgba(34,211,238,0.2)]">
+                    <p class="text-slate-400 uppercase tracking-widest text-sm mb-1">Overall Score</p>
+                    <p class="text-5xl font-black text-white" id="overall-score-display">0%</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                    <h3 class="text-center text-lg font-semibold mb-4 text-slate-200">Scores per Activity</h3>
+                    <canvas id="barChart"></canvas>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 flex flex-col justify-center items-center">
+                    <h3 class="text-center text-lg font-semibold mb-4 text-slate-200">Total Accuracy</h3>
+                    <div class="w-full max-w-[250px]">
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold mb-6 text-indigo-400 border-b border-slate-700 pb-2">8 Specific Recommendations</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-slate-300" id="recommendations-container">
+                <!-- Filled via JS -->
+            </div>
+        </section>
+
+        <!-- Navigation Buttons -->
+        <div class="flex justify-between items-center mt-8 border-t border-slate-700 pt-6" id="bottom-nav">
+            <button onclick="changeActivity(-1)" id="prevBtn" class="btn-secondary text-white font-semibold py-2 px-6 rounded-lg opacity-50 cursor-not-allowed" disabled>
+                &larr; Previous Activity
+            </button>
+            <button onclick="changeActivity(1)" id="nextBtn" class="btn-primary text-white font-semibold py-2 px-8 rounded-lg shadow-lg">
+                Next Activity &rarr;
+            </button>
+        </div>
+        
+    </main>
+
+    <script>
+        // Data Structures for the Quizzes based on user input
+        const quizData = {
+            2: [
+                { opts: ["Get in a different lane.", "Stand in another line."], ans: 1 },
+                { opts: ["Go down the slide.", "Play on the sled."], ans: 1 },
+                { opts: ["Put them in a file.", "Throw them in a pile."], ans: 0 },
+                { opts: ["He can't shut his suitcase.", "His suitcase doesn't fit in the closet."], ans: 0 },
+                { opts: ["She made bread from whole wheat.", "She baked some white bread."], ans: 0 },
+                { opts: ["It's being edited.", "Brenda is typing it."], ans: 0 },
+                { opts: ["Emily bought new clothes.", "Emily recently moved."], ans: 1 },
+                { opts: ["Its taste has improved.", "It tastes slightly bitter."], ans: 1 },
+                { opts: ["How much the ticket cost.", "What Ellen might win."], ans: 1 },
+                { opts: ["It's been chipped.", "There's a ship inside it."], ans: 0 },
+                { opts: ["He tripped in the aisle.", "He slipped in some oil."], ans: 1 },
+                { opts: ["For its fast horses.", "For its natural resources."], ans: 0 },
+                { opts: ["Thinking about the decision.", "Arguing about the issue."], ans: 1 },
+                { opts: ["The color is too bright.", "It doesn't fit around the neck."], ans: 1 },
+                { opts: ["Wrote his name on the paper.", "Told his students to write a paper."], ans: 1 }
+            ],
+            3: [
+                { opts: ["She went to the center with her friend.", "She wrote her friend a letter.", "She told her friend to call her later."], ans: 1 },
+                { opts: ["He has an appointment with the president.", "He was just appointed vice-president.", "He's unhappy because he lost the election."], ans: 2 },
+                { opts: ["It is a study of the life of plants.", "It concerns the breeding of cattle.", "It deals with life on Earth."], ans: 2 },
+                { opts: ["They can't leave until the rain is over.", "Their drain has stopped up.", "He shouldn't board the train until it completely stops."], ans: 0 },
+                { opts: ["He offered his help to Darlene.", "He made an offer to Darlene's sister.", "When Darlene was gone, he missed her."], ans: 0 },
+                { opts: ["Get a copy made.", "Buy some cough drops.", "Eat in the coffee shop."], ans: 2 },
+                { opts: ["He didn't hear what the woman said.", "He can lend the man a pen.", "He had a pain behind his ear."], ans: 1 },
+                { opts: ["The food in this town isn't very good.", "She needed boots when she left home.", "The flooding in her neighborhood was severe."], ans: 2 },
+                { opts: ["She's been weakened by the sickness.", "She was awakened by the coughing.", "She missed class because of her cough."], ans: 2 },
+                { opts: ["Evaluate the texts.", "Correct the exams.", "Collect the tests."], ans: 1 },
+                { opts: ["His apartment is more comfortable now.", "He recently bought a new van.", "He's been feeling fine lately."], ans: 0 },
+                { opts: ["Her name is not on the list.", "The lease is difficult to read.", "The lawyer told her to call the police."], ans: 1 }
+            ],
+            4: [
+                { opts: ["Go to work with Jim.", "Go out for coffee.", "Get some exercise."], ans: 2 },
+                { opts: ["If the woman will go to the party with him.", "If the red tie looks good with his shirt.", "If he should wear a tie to the party."], ans: 1 },
+                { opts: ["She missed Friday's class, too.", "They both missed class because they went sailing.", "He should take better notes during Professor Morrison's class."], ans: 0 },
+                { opts: ["He cut himself while he was preparing food.", "He doesn't want to work in a restaurant.", "He's planning to open up his own restaurant."], ans: 1 },
+                { opts: ["He wants to know if the woman is joking.", "He wants the woman to leave him alone.", "He'd like to know what the quiz will be about."], ans: 0 },
+                { opts: ["The program was canceled.", "The shuttle was launched yesterday.", "The launch was delayed."], ans: 2 },
+                { opts: ["She stood up and left the lecture.", "She was waiting outside the lecture hall.", "Her sweater made her easy to spot."], ans: 2 },
+                { opts: ["He deserved to get a ticket.", "He was going to a good restaurant.", "He probably wasn't speeding."], ans: 0 },
+                { opts: ["He'll be glad to help.", "If he helps, it will save the man some money.", "He won't be very cooperative."], ans: 2 },
+                { opts: ["It's about buying large real estate properties.", "There are too many students in his class.", "In general, he likes his real estate class."], ans: 2 },
+                { opts: ["The man didn't get Jill a watch.", "The weather will be cool on graduation day.", "Jill won't be graduating."], ans: 0 },
+                { opts: ["She ordinarily works in a florist shop.", "In the end, she won't have a problem.", "She wears too much perfume to work."], ans: 1 },
+                { opts: ["She doesn't want any fruit.", "She doesn't want to celebrate her birthday.", "She doesn't like candy."], ans: 2 },
+                { opts: ["He doesn't have any questions for her.", "He won't be able to take a trip.", "He can't study during spring break."], ans: 1 },
+                { opts: ["Mick's father told him to go to medical school.", "Mick's father studied medicine.", "Mick and his father walked to the school."], ans: 1 },
+                { opts: ["Fred would be upset if he'd lost money.", "Fred shouldn't be paid for singing.", "Fred is generally very sympathetic."], ans: 0 },
+                { opts: ["If Wally has been injured.", "If Wally has been informed.", "If Wally's trip has been canceled."], ans: 1 },
+                { opts: ["He can't find some of his pictures.", "He didn't go to the Grand Canyon.", "Not all of his photos were good."], ans: 2 },
+                { opts: ["She thinks they're certain to do well.", "She thinks they're talented but lack experience.", "She doesn't like their style of photography."], ans: 0 },
+                { opts: ["The lake is not very scenic.", "Her parents won't let them use the cabin.", "The cabin is not luxurious."], ans: 2 }
+            ],
+            5: [
+                { opts: ["He's not related to Larry.", "He doesn't believe Larry won the contest.", "He's not a very good dancer."], ans: 2 },
+                { opts: ["The suit costs a lot of money.", "The man dresses as if he were very wealthy.", "The man already has an expensive suit."], ans: 0 },
+                { opts: ["There is just enough food.", "Many uninvited guests will come.", "The woman has prepared too much food."], ans: 2 },
+                { opts: ["Dave is a painter.", "Dave's apartment has been recently painted.", "Dave's brother doesn't like the smell of paint."], ans: 1 },
+                { opts: ["He's changed his major often.", "He hasn't really changed his major.", "He won't do well in his new major."], ans: 0 },
+                { opts: ["His lectures put his students to sleep.", "He's a middle-aged man.", "He lectures about history."], ans: 2 },
+                { opts: ["He hasn't been to the dentist for years.", "He wasn't able to see the dentist yesterday.", "Before he saw the dentist, he had a long wait."], ans: 2 },
+                { opts: ["They have agreed on it.", "They have different opinions about it.", "It depends on their co-operation."], ans: 1 },
+                { opts: ["Louis's new boss shouldn't have been promoted.", "Louis and his old boss argued.", "Louis should get a better job."], ans: 1 },
+                { opts: ["There's not enough snow to cause a cancellation yet.", "It will probably snow all night.", "The university has already decided to cancel classes."], ans: 0 },
+                { opts: ["He's been interested in folk dancing for a long time.", "He's interested in making new friends.", "He wants to form a new folk-dancing club."], ans: 1 },
+                { opts: ["She didn't enjoy the music.", "She couldn't see the concert very well.", "She had a good seat near the stage."], ans: 1 },
+                { opts: ["Last summer was even hotter.", "This is the hottest summer he can remember.", "He didn't live here last year."], ans: 0 },
+                { opts: ["Students must pay to swim in the pool.", "The public cannot use the pool on campus.", "The pool can be used by students for free."], ans: 2 },
+                { opts: ["They can't see the stars clearly.", "They're not in the city tonight.", "They are looking at the lights of the city."], ans: 1 },
+                { opts: ["He doesn't know many people at work.", "He wasn't expecting a phone call.", "He's not allowed to get phone calls at work."], ans: 1 },
+                { opts: ["Those aren't Shelly's photographs.", "Shelly has begun to take color photographs.", "Shelly took the photographs hanging in the hall."], ans: 0 },
+                { opts: ["That scarf looks great on Fran.", "Fran wears that scarf too often.", "In this weather, Fran needs a scarf."], ans: 0 },
+                { opts: ["She doesn't have an accent.", "Her parents have very strong accents.", "Her accent is stronger than her parents'."], ans: 1 },
+                { opts: ["Robert usually has trouble skiing.", "That's not a difficult slope.", "Robert is an excellent skier."], ans: 2 }
+            ],
+            6: [
+                { opts: ["He prefers taking a final exam.", "He thinks an exam takes too much time.", "He'd rather write a research paper."], ans: 0 },
+                { opts: ["It was difficult, but she understood it.", "It wasn't very useful.", "It's probably easier than the other chapters."], ans: 2 },
+                { opts: ["He completely disagrees with it.", "He doesn't believe the university will accept it.", "He thinks it's a good one."], ans: 2 },
+                { opts: ["She doesn't think that Jack wrote it.", "She thinks it had too many details.", "She found it well-written."], ans: 1 },
+                { opts: ["He thinks it's a good day for bike riding, too.", "He doesn't agree with the woman's opinion of the weather.", "He didn't hear what the woman said."], ans: 0 },
+                { opts: ["Arthur wasn't doing well in the class.", "She's not sure why Arthur dropped the class.", "She believes Arthur dropped the class for no reason."], ans: 1 },
+                { opts: ["It might work.", "It's very impractical.", "It's unnecessary."], ans: 0 },
+                { opts: ["He didn't understand it.", "It made him angry.", "He agreed with it."], ans: 1 },
+                { opts: ["She's never been there during final exam week.", "It's crowded because students will be taking exams soon.", "It's not crowded now, but it soon will be."], ans: 1 },
+                { opts: ["He likes the costumes Madelyn made.", "He wouldn't recommend the play.", "He doesn't think the costumes are attractive."], ans: 0 },
+                { opts: ["It was very happy.", "It was exciting.", "It was unhappy."], ans: 2 },
+                { opts: ["She thinks Pamela is right.", "She thinks the regulations are fair.", "She disagrees with the man's opinion."], ans: 1 }
+            ]
+        };
+
+        // State management
+        let currentActivity = 1;
+        const totalActivities = 6;
+        let scores = { 2: null, 3: null, 4: null, 5: null, 6: null }; 
+        let totalQuestions = { 2: 15, 3: 12, 4: 20, 5: 20, 6: 12 };
+
+        // Render Quizzes
+        function renderQuiz() {
+            [2, 3, 4, 5, 6].forEach(actNum => {
+                const container = document.getElementById(`quiz-container-${actNum}`);
+                let html = '';
+                
+                quizData[actNum].forEach((item, index) => {
+                    // Special injection for Audio4 in Activity 4 before question 11
+                    if(actNum === 4 && index === 10) {
+                        html += `
+                        <div class="col-span-1 md:col-span-2 my-4 p-4 bg-slate-800 rounded-lg shadow-inner border border-slate-700">
+                            <h3 class="text-xl font-semibold text-indigo-400 mb-2">Part 2 (Questions 11-20)</h3>
+                            <audio src="audio4.mp3" controls class="w-full"></audio>
+                        </div>`;
+                    }
+
+                    html += `
+                    <div class="p-4 bg-slate-800 rounded-lg border border-slate-700 transition-colors duration-300" id="q-container-${actNum}-${index}">
+                        <p class="font-bold mb-3 text-cyan-300 text-lg">Question ${index + 1}</p>
+                        <div class="space-y-2">`;
+                    
+                    item.opts.forEach((opt, oIdx) => {
+                        const letter = String.fromCharCode(65 + oIdx);
+                        html += `
+                        <label class="flex items-start p-2 rounded cursor-pointer hover:bg-slate-700 transition-colors" id="label-${actNum}-${index}-${oIdx}">
+                            <input type="radio" name="act${actNum}-q${index}" value="${oIdx}" class="mt-1 mr-3 w-4 h-4 text-cyan-500 bg-slate-900 border-gray-600 focus:ring-cyan-500 focus:ring-2">
+                            <span class="text-slate-200 font-medium leading-tight">(${letter}) ${opt}</span>
+                            <span class="feedback-icon" id="icon-${actNum}-${index}-${oIdx}"></span>
+                        </label>`;
+                    });
+                    
+                    html += `</div></div>`;
+                });
+                
+                container.innerHTML = html;
+            });
+        }
+
+        // Initialize Render
+        renderQuiz();
+
+        function checkAnswers(actNum) {
+            const data = quizData[actNum];
+            let score = 0;
+
+            data.forEach((item, index) => {
+                const radios = document.getElementsByName(`act${actNum}-q${index}`);
+                let answered = false;
+
+                radios.forEach(r => {
+                    const val = parseInt(r.value);
+                    const label = document.getElementById(`label-${actNum}-${index}-${val}`);
+                    const icon = document.getElementById(`icon-${actNum}-${index}-${val}`);
+                    
+                    // Disable all radios
+                    r.disabled = true;
+
+                    if (r.checked) {
+                        answered = true;
+                        if (val === item.ans) {
+                            label.classList.add('bg-green-900/40', 'border', 'border-green-500');
+                            label.classList.remove('hover:bg-slate-700');
+                            icon.innerHTML = '✓';
+                            icon.classList.add('text-green-400');
+                            score++;
+                        } else {
+                            label.classList.add('bg-red-900/40', 'border', 'border-red-500');
+                            label.classList.remove('hover:bg-slate-700');
+                            icon.innerHTML = '✗';
+                            icon.classList.add('text-red-400');
+                        }
+                    } else if (val === item.ans) {
+                        // Highlight the correct answer if they missed it
+                        label.classList.add('text-green-400', 'font-bold');
+                        icon.innerHTML = '✓';
+                        icon.classList.add('text-green-500');
+                    }
+                });
+
+                if(!answered) {
+                    const qContainer = document.getElementById(`q-container-${actNum}-${index}`);
+                    qContainer.classList.add('border-red-500');
+                }
+            });
+
+            scores[actNum] = score;
+            document.getElementById(`check-btn-${actNum}`).style.display = 'none';
+
+            // Show submit button if all are checked or we are on activity 6
+            if(actNum === 6) {
+                document.getElementById('submit-btn').classList.remove('hidden');
+            }
+        }
+
+        function changeActivity(step) {
+            // Hide current
+            document.getElementById(`act-${currentActivity}`).classList.remove('active');
+            
+            // Update Activity Index
+            currentActivity += step;
+            if (currentActivity < 1) currentActivity = 1;
+            if (currentActivity > totalActivities) currentActivity = totalActivities;
+            
+            // Show new
+            document.getElementById(`act-${currentActivity}`).classList.add('active');
+            
+            // UI Updates
+            updateNavigation();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateNavigation() {
+            // Progress Bar
+            const percent = ((currentActivity - 1) / totalActivities) * 100;
+            document.getElementById('progressBar').style.width = `${percent}%`;
+            document.getElementById('progressText').innerText = `Activity ${currentActivity} of ${totalActivities}`;
+
+            // Button States
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            if (currentActivity === 1) {
+                prevBtn.disabled = true;
+                prevBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                prevBtn.disabled = false;
+                prevBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+
+            if (currentActivity === totalActivities) {
+                nextBtn.disabled = true;
+                nextBtn.classList.add('hidden');
+            } else {
+                nextBtn.disabled = false;
+                nextBtn.classList.remove('hidden');
+            }
+        }
+
+        function submitCourse() {
+            const name = document.getElementById('studentName').value || 'Student';
+            const date = document.getElementById('studentDate').value || new Date().toLocaleDateString();
+            
+            // Hide Act 6 and Nav
+            document.getElementById(`act-6`).classList.remove('active');
+            document.getElementById('bottom-nav').style.display = 'none';
+            document.getElementById('progressBar').style.width = `100%`;
+            document.getElementById('progressText').innerText = `Completed`;
+            
+            // Show Act 7
+            document.getElementById(`act-7`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            document.getElementById('final-student-info').innerHTML = `Name: <span class="font-bold text-white">${name}</span> | Date: <span class="font-bold text-white">${date}</span>`;
+
+            // Calculate totals
+            let totalScore = 0;
+            let totalPossible = 0;
+            let actScoresArray = [];
+
+            [2, 3, 4, 5, 6].forEach(actNum => {
+                let s = scores[actNum] !== null ? scores[actNum] : 0; // If they didn't click check
+                totalScore += s;
+                totalPossible += totalQuestions[actNum];
+                actScoresArray.push((s / totalQuestions[actNum]) * 100);
+            });
+
+            const overallPercent = Math.round((totalScore / totalPossible) * 100);
+            const scoreDisplay = document.getElementById('overall-score-display');
+            scoreDisplay.innerText = `${overallPercent}%`;
+            
+            if(overallPercent >= 80) scoreDisplay.classList.add('text-green-400');
+            else if(overallPercent >= 60) scoreDisplay.classList.add('text-yellow-400');
+            else scoreDisplay.classList.add('text-red-400');
+
+            renderCharts(actScoresArray, totalScore, totalPossible - totalScore);
+            renderRecommendations();
+        }
+
+        function renderCharts(barData, correct, incorrect) {
+            // Setup Chart Defaults for Dark Theme
+            Chart.defaults.color = '#94a3b8';
+            Chart.defaults.font.family = 'Inter';
+
+            // Bar Chart
+            const ctxBar = document.getElementById('barChart').getContext('2d');
+            new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: ['Act 2 (2.1)', 'Act 3 (2.2)', 'Act 4 (4.3)', 'Act 5 (5)', 'Act 6 (6.2)'],
+                    datasets: [{
+                        label: 'Score Percentage',
+                        data: barData,
+                        backgroundColor: 'rgba(34, 211, 238, 0.7)',
+                        borderColor: 'rgba(34, 211, 238, 1)',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: { y: { beginAtZero: true, max: 100 } },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Pie Chart
+            const ctxPie = document.getElementById('pieChart').getContext('2d');
+            new Chart(ctxPie, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Correct', 'Incorrect'],
+                    datasets: [{
+                        data: [correct, incorrect],
+                        backgroundColor: ['#10b981', '#ef4444'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { position: 'bottom' } },
+                    cutout: '70%'
+                }
+            });
+        }
+
+        function renderRecommendations() {
+            const container = document.getElementById('recommendations-container');
+            const recommendations = [
+                { title: "Master Minimal Pairs", text: "Practice distinguishing vowels and consonants that frequently appear in English minimal pairs (e.g., peel/pill, ship/sheep). These are major traps in Part A." },
+                { title: "Focus on Context Over Sound", text: "Do not rely on isolated words. Use the overall meaning of the dialogue to eliminate choices that contain out-of-context sound-alike words." },
+                { title: "Beware of Homophones", text: "Pay close attention to words that sound identical but have different meanings and spellings (e.g., sight/site/cite), as they are heavily tested." },
+                { title: "Avoid Distractor Choices", text: "The TOEFL test intentionally uses exact words or very similar sounding words from the audio in the incorrect options. If it sounds too perfect, double-check its meaning." },
+                { title: "Listen for Phrasal Blends", text: "Be careful with word boundaries where two words sound like one (e.g., 'mark it' vs 'market'). Train your ear to listen to natural speech connections." },
+                { title: "Improve Idiomatic Understanding", text: "Sometimes sound confusion is paired with idioms. Knowing the idiom prevents you from taking the literal, sound-alike meaning." },
+                { title: "Anticipate the Question", text: "As soon as the second speaker finishes, predict the implied meaning before reading the options. This prevents the sound-alike options from swaying your logic." },
+                { title: "Consistent Audio Practice", text: "Daily exposure to authentic, fast-paced English dialogues will naturally train your brain to filter out phonetic ambiguity and focus on semantic truth." }
+            ];
+
+            let html = '';
+            recommendations.forEach((rec, idx) => {
+                html += `
+                <div class="bg-slate-800/80 p-5 rounded-lg border-l-4 border-cyan-500 hover:bg-slate-700 transition-colors">
+                    <h4 class="font-bold text-white mb-2 flex items-center">
+                        <span class="bg-cyan-900 text-cyan-300 rounded-full w-6 h-6 flex items-center justify-center mr-3 text-sm">${idx + 1}</span>
+                        ${rec.title}
+                    </h4>
+                    <p class="text-sm leading-relaxed">${rec.text}</p>
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+    </script>
+</body>
+</html>
